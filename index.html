@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omar Duarte Pérez | Ingeniería en Mecatrónica & Datos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #070b14;
+      --bg-secondary: #0d1424;
+      --bg-card: rgba(17, 25, 43, 0.72);
+      --bg-card-hover: rgba(24, 35, 58, 0.88);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-accent: rgba(56, 189, 248, 0.42);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-cyan: #38bdf8;
+      --accent-emerald: #10b981;
+      --accent-indigo: #818cf8;
+      --gradient-brand: linear-gradient(135deg, #38bdf8 0%, #818cf8 55%, #10b981 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.09), transparent 34%),
+        radial-gradient(circle at 88% 22%, rgba(129, 140, 248, 0.08), transparent 36%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.06), transparent 40%);
+    }
+
+    /* Fondo tipo cuadrícula CAD sutil */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+      background-size: 42px 42px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.78);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 12px var(--accent-cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-cyan);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 84px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--accent-cyan);
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .status-pill span.pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 10px var(--accent-emerald);
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .gradient-text {
+      background: var(--gradient-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+    }
+
+    .hero-bio {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      max-width: 620px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: all 0.22s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent-cyan);
+      color: #04101d;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: #7dd3fc;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-2px);
+    }
+
+    /* Profile Photo Card */
+    .profile-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #131e36, #0b1221);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-meta {
+      display: flex;
+      justify-content: space-around;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--accent-cyan);
+    }
+
+    .meta-item span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-header {
+      margin-bottom: 36px;
+    }
+
+    .section-tag {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-cyan);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    h2 {
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 28px;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-prev {
+      background: rgba(129, 140, 248, 0.14);
+      color: #a5b4fc;
+      border: 1px solid rgba(129, 140, 248, 0.3);
+    }
+
+    .badge-live {
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.32);
+    }
+
+    .card h3 {
+      font-size: 1.22rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 20px;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .tech-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+    }
+
+    /* Education Highlight */
+    .edu-main {
+      border-left: 3px solid var(--accent-cyan);
+    }
+
+    .cert-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .cert-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.93rem;
+      color: #cbd5e1;
+    }
+
+    .cert-check {
+      color: var(--accent-emerald);
+      font-weight: 700;
+    }
+
+    /* Sports Analytics Bento */
+    .bento-interests {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+    }
+
+    .analytics-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .bar-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--gradient-brand);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 40px 0;
+      margin-top: 40px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .grid-2,
+      .grid-3,
+      .bento-interests {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navegación -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-dot"></span>
+        <span>OMAR DUARTE <span class="mono" style="color: var(--accent-cyan); font-weight: 400;">// ENG</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#estudios">Formación</a></li>
+        <li><a href="#proyectos-previos">Proyectos Previos</a></li>
+        <li><a href="#proyectos-actuales">Proyectos Actuales</a></li>
+        <li><a href="#intereses">Deportes &amp; Analytics</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero: Foto, Nombre y Título -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill mono">
+            <span class="pulse"></span>
+            <span>Portafolio de Ingeniería &amp; Desarrollo</span>
+          </div>
+          <h1>Omar <span class="gradient-text">Duarte Pérez</span></h1>
+          <p class="hero-subtitle">Ingeniero en Mecatrónica &bull; Automatización, Sistemas IoT y Análisis de Datos</p>
+          <p class="hero-bio">
+            Enfocado en integrar hardware embebido, manufactura asistida por computadora (CAD/CAM) y soluciones en Python para resolver problemas industriales y operativos reales. Combino rigor técnico, mejora continua y análisis cuantitativo en cada proyecto.
+          </p>
+          <div class="hero-actions">
+            <a href="#proyectos-actuales" class="btn btn-primary">Ver Proyectos</a>
+            <!-- Reemplaza el href con el enlace real de tu perfil de GitHub -->
+            <a href="https://github.com/" target="_blank" rel="noopener" class="btn btn-secondary mono">GitHub Profile &nearr;</a>
+          </div>
+        </div>
+
+        <div class="profile-card">
+          <div class="photo-frame">
+            <!-- Sube tu foto al repositorio con el nombre "foto.jpg" -->
+            <img
+              src="foto.jpg"
+              alt="Fotografía de Omar Duarte Pérez"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22><rect width=%22400%22 height=%22400%22 fill=%22%230f172a%22/><circle cx=%22200%22 cy=%22150%22 r=%2264%22 fill=%22%2338bdf8%22 fill-opacity=%220.25%22 stroke=%22%2338bdf8%22 stroke-width=%223%22/><path d=%22M90 345 C90 275 310 275 310 345%22 fill=%22%2338bdf8%22 fill-opacity=%220.2%22 stroke=%22%2338bdf8%22 stroke-width=%223%22/><text x=%22200%22 y=%22380%22 font-family=%22monospace%22 font-size=%2216%22 fill=%22%2394a3b8%22 text-anchor=%22middle%22>Sube tu foto como foto.jpg</text></svg>';"
+            />
+          </div>
+          <div class="profile-meta">
+            <div class="meta-item">
+              <strong class="mono">9.93</strong>
+              <span>Promedio Excelencia</span>
+            </div>
+            <div class="meta-item">
+              <strong class="mono">CAD / IoT</strong>
+              <span>Especialidad</span>
+            </div>
+            <div class="meta-item">
+              <strong class="mono">Puebla</strong>
+              <span>México</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Estudios Principales -->
+    <section id="estudios" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag mono">01 // Formación Académica</span>
+          <h2>Estudios Principales y Certificaciones</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="card edu-main">
+            <div>
+              <div class="card-top">
+                <span class="badge badge-live mono">Etapa Final</span>
+                <span class="mono" style="font-size: 0.82rem; color: var(--text-muted);">Puebla, México</span>
+              </div>
+              <h3>Ingeniería en Mecatrónica</h3>
+              <p style="color: var(--accent-cyan); font-weight: 600; margin-bottom: 12px;">Universidad Madero (UMAD)</p>
+              <p>
+                Formación integral en automatización industrial, robótica, diseño mecánico asistido por computadora, sistemas embebidos, manufactura CNC y gestión de calidad orientada a la industria 4.0.
+              </p>
+            </div>
+            <div class="tech-tags">
+              <span class="tech-tag">Beca Mérito Académico</span>
+              <span class="tech-tag">Promedio 9.93</span>
+              <span class="tech-tag">Reconocimiento John Wesley</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-top">
+                <span class="badge badge-prev mono">Credenciales Técnicas</span>
+              </div>
+              <h3>Certificaciones y Distinciones</h3>
+              <ul class="cert-list">
+                <li>
+                  <span class="cert-check">&#10003;</span>
+                  <span><strong>Siemens Certified Professional:</strong> Solid Edge (Niveles 1, 2 y Profesional) y Siemens NX.</span>
+                </li>
+                <li>
+                  <span class="cert-check">&#10003;</span>
+                  <span><strong>SAP University Alliances:</strong> Reconocimiento en Business Analytics y operación ERP S/4HANA (MM, PP, QM, SD, CO).</span>
+                </li>
+                <li>
+                  <span class="cert-check">&#10003;</span>
+                  <span><strong>World Robot Olympiad (WRO):</strong> Juez Nacional en categoría secundaria.</span>
+                </li>
+                <li>
+                  <span class="cert-check">&#10003;</span>
+                  <span><strong>Certificación Institucional de Inglés:</strong> Dominio técnico y profesional.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos Previos -->
+    <section id="proyectos-previos" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag mono">02 // Historial Técnico</span>
+          <h2>Proyectos Previos</h2>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="badge badge-prev mono">IoT &amp; Industria 4.0</span>
+              </div>
+              <h3>Sistema IoT de Gestión de Almacenes (WMS)</h3>
+              <p>
+                Prototipo de trazabilidad logística basado en microcontroladores ESP32 y protocolo MQTT. Integra escaneo móvil de códigos QR para dar de alta materiales en pallets, autenticación de roles de usuario mediante RFID, tablero gemelo digital en Streamlit y diseño de PCB personalizada.
+              </p>
+            </div>
+            <div class="tech-tags">
+              <span class="tech-tag">ESP32</span>
+              <span class="tech-tag">MQTT</span>
+              <span class="tech-tag">RFID / QR</span>
+              <span class="tech-tag">Python Streamlit</span>
+              <span class="tech-tag">KiCad</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="badge badge-prev mono">Domótica &amp; CNC</span>
+              </div>
+              <h3>Showroom Domótico Interactivo</h3>
+              <p>
+                Módulo didáctico de iluminación inteligente fabricado sobre panel MDF mecanizado por CNC para exhibiciones de ingeniería en UMAD. Controlado en tiempo real mediante ESP32, módulo de relevadores de 4 canales e interfaz táctil en iPad.
+              </p>
+            </div>
+            <div class="tech-tags">
+              <span class="tech-tag">ESP32</span>
+              <span class="tech-tag">Manufactura CNC</span>
+              <span class="tech-tag">Relays 4CH</span>
+              <span class="tech-tag">Control IoT</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="badge badge-prev mono">Calidad &amp; Procesos</span>
+              </div>
+              <h3>Reto Mondelez — Optimización Operativa</h3>
+              <p>
+                Proyecto de vinculación industrial (Mondelez &amp; Canacintra) enfocado en diagnóstico de líneas de producción, aplicación de Control Estadístico de Procesos (SPC), herramientas Lean Manufacturing y propuestas de aseguramiento de calidad.
+              </p>
+            </div>
+            <div class="tech-tags">
+              <span class="tech-tag">Lean Manufacturing</span>
+              <span class="tech-tag">SPC</span>
+              <span class="tech-tag">Core Tools</span>
+              <span class="tech-tag">VSM / OEE</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos Actuales -->
+    <section id="proyectos-actuales" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag mono">03 // En Desarrollo</span>
+          <h2>Proyectos Actuales</h2>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="badge badge-live mono">Activo</span>
+              </div>
+              <h3>Tech &amp; Trend - D (Manufactura Digital)</h3>
+              <p>
+                Emprendimiento de diseño CAD, corte CNC en acrílico y ensamblaje electrónico de señalética personalizada LED Neon Flex (12V). Desarrollo integral desde el vectorizado técnico hasta el cálculo eléctrico y entrega comercial.
+              </p>
+            </div>
+            <div class="tech-tags">
+              <span class="tech-tag">Diseño CAD</span>
+              <span class="tech-tag">Corte CNC</span>
+              <span class="tech-tag">Electrónica 12V</span>
+              <span class="tech-tag">Prototipado</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="badge badge-live mono">Activo</span>
+              </div>
+              <h3>Herramientas de Ingeniería en Python</h3>
+              <p>
+                Desarrollo de aplicaciones en Python orientadas a automatización de cálculos, visualización de datos y resolución de problemas prácticos, integradas directamente dentro de este portafolio de trabajo en GitHub.
+              </p>
+            </div>
+            <div class="tech-tags">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Pandas</span>
+              <span class="tech-tag">NumPy</span>
+              <span class="tech-tag">Matplotlib</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="badge badge-live mono">Activo</span>
+              </div>
+              <h3>Analítica de Pricing y E-Commerce</h3>
+              <p>
+                Modelado de estructuras de costos, márgenes operativos y optimización de catálogo digital para operaciones comerciales en plataformas de entrega bajo demanda (Uber Eats y DiDi Food).
+              </p>
+            </div>
+            <div class="tech-tags">
+              <span class="tech-tag">Unit Economics</span>
+              <span class="tech-tag">Pricing Strategy</span>
+              <span class="tech-tag">Data Analysis</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Otro Interés: Deportes y su Análisis -->
+    <section id="intereses" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag mono">04 // Intereses &amp; Analítica</span>
+          <h2>Deportes y Análisis Deportivo</h2>
+        </div>
+
+        <div class="bento-interests">
+          <div class="card">
+            <div>
+              <div class="card-top">
+                <span class="badge badge-live mono">Alto Rendimiento &amp; Datos</span>
+              </div>
+              <h3>De la Cancha al Modelado Estadístico</h3>
+              <p>
+                Además de la ingeniería, el deporte forma parte central de mi rutina diaria. Compito regularmente como delantero en ligas locales de <strong>Fútbol 7 y Fútbol Rápido</strong> y mantengo una disciplina constante en <strong>entrenamiento de fuerza e hipertrofia</strong>.
+              </p>
+              <p style="margin-bottom: 0;">
+                Esta pasión se conecta directamente con mi perfil analítico: estudio métricas de rendimiento, tendencias históricas, eficiencia ofensiva/defensiva y escenarios probabilísticos en competencias como la <strong>Liga MX</strong> y la <strong>UEFA Champions League</strong>, aplicando la misma mentalidad cuantitativa que utilizo en el análisis de procesos industriales.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <h3 style="font-size: 1.05rem; margin-bottom: 14px;">Enfoque de Análisis Deportivo</h3>
+              <div class="analytics-bars">
+                <div class="bar-row">
+                  <label class="mono"><span>Métricas de Rendimiento (xG / Eficiencia)</span><span>92%</span></label>
+                  <div class="bar-track"><div class="bar-fill" style="width: 92%;"></div></div>
+                </div>
+                <div class="bar-row">
+                  <label class="mono"><span>Probabilidad &amp; Tendencias de Torneo</span><span>88%</span></label>
+                  <div class="bar-track"><div class="bar-fill" style="width: 88%;"></div></div>
+                </div>
+                <div class="bar-row">
+                  <label class="mono"><span>Fútbol Competitivo (F7 / Rápido)</span><span>95%</span></label>
+                  <div class="bar-track"><div class="bar-fill" style="width: 95%;"></div></div>
+                </div>
+                <div class="bar-row">
+                  <label class="mono"><span>Entrenamiento de Fuerza &amp; Nutrición</span><span>90%</span></label>
+                  <div class="bar-track"><div class="bar-fill" style="width: 90%;"></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="tech-tags" style="margin-top: 20px;">
+              <span class="tech-tag">Sports Analytics</span>
+              <span class="tech-tag">Liga MX</span>
+              <span class="tech-tag">UCL</span>
+              <span class="tech-tag">Fútbol 7</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p class="mono">Omar Duarte Pérez &copy; 2026 &mdash; Portafolio de Ingeniería en Mecatrónica</p>
+    </div>
+  </footer>
+
+  <script>
+    // Animación sutil al hacer scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
